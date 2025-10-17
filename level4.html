@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDGs 性別平權 - 學習證書</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #4caf50;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .certificate-container {
+            width: 80%;
+            margin: 50px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .certificate-container h2 {
+            color: #4caf50;
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .certificate-container p {
+            font-size: 20px;
+            color: #333;
+        }
+
+        #name-input {
+            margin: 20px;
+            padding: 10px;
+            font-size: 18px;
+            width: 60%;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .btn:hover {
+            background-color: #45a049;
+        }
+
+        .certificate {
+            display: none;
+        }
+
+        .certificate .name {
+            font-weight: bold;
+            font-size: 30px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>恭喜你完成 SDGs 性別平權遊戲！</h1>
+    </header>
+
+    <div class="certificate-container">
+        <h2>SDGs 性別平權小達人</h2>
+        <p>請輸入你的名字來獲得證書：</p>
+
+        <input type="text" id="name-input" placeholder="輸入你的姓名" />
+
+        <br><br>
+
+        <button class="btn" onclick="generateCertificate()">生成證書</button>
+
+        <div class="certificate" id="certificate">
+            <h2>學習證書</h2>
+            <p>恭喜，<span class="name" id="user-name">[姓名]</span>，成功完成 SDGs 性別平權課程！</p>
+            <p>你的努力為性別平等貢獻了一份力量。</p>
+            <button class="btn" onclick="window.print()">下載證書</button>
+        </div>
+    </div>
+
+    <script>
+        // 生成證書
+        function generateCertificate() {
+            // 獲取用戶輸入的姓名
+            const userName = document.getElementById('name-input').value.trim();
+
+            if (userName === "") {
+                alert("請輸入你的姓名！");
+                return;
+            }
+
+            // 顯示證書
+            document.getElementById('certificate').style.display = 'block';
+
+            // 更新證書中的姓名
+            document.getElementById('user-name').textContent = userName;
+        }
+    </script>
+
+</body>
+</html>

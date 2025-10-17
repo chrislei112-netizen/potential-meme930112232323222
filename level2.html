@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDGs 性別平權 - 第二關</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f2f2f2;
+        }
+
+        header {
+            background-color: #4caf50;
+            color: white;
+            padding: 10px;
+            text-align: left;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        #score {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 20px;
+        }
+
+        #game-container {
+            width: 100%;
+            height: 80vh;
+            background-image: url('下載.png'); /* 使用職場背景圖 */
+            background-size: cover;
+            position: relative;
+            text-align: center;
+        }
+
+        .scenario {
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 8px;
+            width: 80%;
+            margin: 20px auto;
+            display: none;
+        }
+
+        .choices button {
+            display: block;
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .choices button:hover {
+            background-color: #45a049;
+        }
+
+        #retry, #next-level {
+            display: none;
+            margin: 20px;
+            padding: 10px;
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #retry:hover, #next-level:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>SDGs 性別平權 - 第二關</h1>
+        <span id="score">答對題數: 0</span>
+    </header>
+
+    <div id="game-container">
+        <div class="scenario" id="scenario-1">
+            <p>情境1: 你在工作場所，看到一位女性同事被忽視並未獲得應有的升遷機會。你該如何處理這個情況？</p>
+            <div class="choices">
+                <button onclick="checkAnswer(0, 2)">向上級反映並提供支持</button>
+                <button onclick="checkAnswer(1, 2)">不干涉，這是公司的決定</button>
+                <button onclick="checkAnswer(2, 2)">鼓勵該同事自己去爭取</button>
+            </div>
+        </div>
+
+        <div class="scenario" id="scenario-2">
+            <p>情境2: 你在一個會議中，發現有男性員工提出女性員工的觀點時，遭到忽視。你該怎麼辦？</p>
+            <div class="choices">
+                <button onclick="checkAnswer(1, 2)">提出反對意見，強調每個觀點都應被重視</button>
+                <button onclick="checkAnswer(0, 2)">不發聲，避免激化矛盾</button>
+                <button onclick="checkAnswer(2, 2)">默默支持並期待女性員工自己發聲</button>
+            </div>
+        </div>
+
+        <div class="scenario" id="scenario-3">
+            <p>情境3: 你的朋友在學校被同學取笑，因為他選擇了被認為「不適合男生」的科目。你該怎麼辦？</p>
+            <div class="choices">
+                <button onclick="checkAnswer(0, 2)">告訴朋友不要在乎他人的想法，並鼓勵他堅持自己的選擇</button>
+                <button onclick="checkAnswer(1, 2)">與朋友一起加入取笑行列，讓他變得更強大</button>
+                <button onclick="checkAnswer(2, 2)">忽視問題，讓他自己解決</button>
+            </div>
+        </div>
+
+        <!-- 更多情境可以繼續添加 -->
+
+    </div>
+
+    <button id="retry" onclick="retryGame()">重新挑戰</button>
+    <button id="next-level" onclick="window.location.href='level3.html'">前往第三關</button>
+
+    <script>
+        let score = 0;
+        let currentScenario = 0;
+
+        const scenarios = [
+            {
+                question: "你在工作場所，看到一位女性同事被忽視並未獲得應有的升遷機會。你該如何處理這個情況？",
+                choices: [
+                    "向上級反映並提供支持",
+                    "不干涉，這是公司的決定",
+                    "鼓勵該同事自己去爭取"
+                ],
+                correct: 0
+            },
+            {
+                question: "你在一個會議中，發現有男性員工提出女性員工的觀點時，遭到忽視。你該怎麼辦？",
+                choices: [
+                    "不發聲，避免激化矛盾",
+                    "提出反對意見，強調每個觀點都應被重視",
+                    "默默支持並期待女性員工自己發聲"
+                ],
+                correct: 1
+            },
+            {
+                question: "你的朋友在學校被同學取笑，因為他選擇了被認為「不適合男生」的科目。你該怎麼辦？",
+                choices: [
+                    "告訴朋友不要在乎他人的想法，並鼓勵他堅持自己的選擇",
+                    "與朋友一起加入取笑行列，讓他變得更強大",
+                    "忽視問題，讓他自己解決"
+                ],
+                correct: 0
+            }
+        ];
+
+        // 顯示情境
+        function showScenario(index) {
+            const scenarioData = scenarios[index];
+            document.getElementById('score').innerText = `答對題數: ${score}`;
+            const scenarioElement = document.getElementById(`scenario-${index + 1}`);
+            scenarioElement.style.display = 'block';
+        }
+
+        // 檢查答案
+        function checkAnswer(selected, correct) {
+            if (selected === correct) {
+                score++;
+                document.getElementById('score').innerText = `答對題數: ${score}`;
+            }
+            nextScenario();
+        }
+
+        // 顯示下一情境
+        function nextScenario() {
+            currentScenario++;
+            if (currentScenario < scenarios.length) {
+                showScenario(currentScenario);
+            } else {
+                if (score >= 2) {  // 假設答對2題或以上算成功
+                    document.getElementById('next-level').style.display = 'block';
+                } else {
+                    document.getElementById('retry').style.display = 'block';
+                }
+            }
+        }
+
+        // 重新挑戰
+        function retryGame() {
+            location.reload();
+        }
+
+        // 開始遊戲
+        showScenario(currentScenario);
+    </script>
+</body>
+</html>

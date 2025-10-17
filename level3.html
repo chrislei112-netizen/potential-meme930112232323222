@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDGs 性別平權 - 第三關</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f2f2f2;
+        }
+
+        header {
+            background-color: #4caf50;
+            color: white;
+            padding: 10px;
+            text-align: left;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        #score {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 20px;
+        }
+
+        #game-container {
+            width: 100%;
+            height: 80vh;
+            background-image: url('https://example.com/family-background.jpg'); /* 使用家庭背景圖 */
+            background-size: cover;
+            position: relative;
+            text-align: center;
+        }
+
+        .scenario {
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 8px;
+            width: 80%;
+            margin: 20px auto;
+            display: none;
+        }
+
+        .choices button {
+            display: block;
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .choices button:hover {
+            background-color: #45a049;
+        }
+
+        #retry, #next-level {
+            display: none;
+            margin: 20px;
+            padding: 10px;
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #retry:hover, #next-level:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>SDGs 性別平權 - 第三關</h1>
+        <span id="score">答對題數: 0</span>
+    </header>
+
+    <div id="game-container">
+        <div class="scenario" id="scenario-1">
+            <p>情境1: 你和你的朋友一起在家庭聚會中，聽到有人說女性不應該在職場上擔任高層職位。你應該怎麼做？</p>
+            <div class="choices">
+                <button onclick="checkAnswer(0, 2)">反駁這個觀點並討論性別平等的重要性</button>
+                <button onclick="checkAnswer(1, 2)">保持沉默，不想引起爭議</button>
+                <button onclick="checkAnswer(2, 2)">支持這個觀點，並告訴大家這種角色分工是正確的</button>
+            </div>
+        </div>
+
+        <div class="scenario" id="scenario-2">
+            <p>情境2: 在一次社會活動中，你看到一個女孩在玩具店挑選玩具，選擇了「男孩」區的玩具，而她的父母卻阻止她。你應該怎麼做？</p>
+            <div class="choices">
+                <button onclick="checkAnswer(0, 2)">告訴父母不要限制她的選擇，讓她選擇自己喜歡的玩具</button>
+                <button onclick="checkAnswer(1, 2)">尊重父母的決定，這樣會讓孩子更容易融入社會</button>
+                <button onclick="checkAnswer(2, 2)">偷偷幫助那女孩選擇玩具，並鼓勵她遵從自己的興趣</button>
+            </div>
+        </div>
+
+        <div class="scenario" id="scenario-3">
+            <p>情境3: 你和同事一起開會，大家都在討論某個政策提案，卻總是無視其中一位女性同事的意見。你該怎麼辦？</p>
+            <div class="choices">
+                <button onclick="checkAnswer(0, 2)">向大家強調每個意見都應該被尊重，並呼籲大家聽聽她的想法</button>
+                <button onclick="checkAnswer(1, 2)">默默忍受，避免引起不必要的爭論</button>
+                <button onclick="checkAnswer(2, 2)">等會議結束後，私下和她溝通，了解她的想法</button>
+            </div>
+        </div>
+
+        <!-- 可以繼續添加情境 -->
+
+    </div>
+
+    <button id="retry" onclick="retryGame()">重新挑戰</button>
+    <button id="next-level" onclick="window.location.href='completion.html'">前往完成頁面</button>
+
+    <script>
+        let score = 0;
+        let currentScenario = 0;
+
+        const scenarios = [
+            {
+                question: "你和你的朋友一起在家庭聚會中，聽到有人說女性不應該在職場上擔任高層職位。你應該怎麼做？",
+                choices: [
+                    "反駁這個觀點並討論性別平等的重要性",
+                    "保持沉默，不想引起爭議",
+                    "支持這個觀點，並告訴大家這種角色分工是正確的"
+                ],
+                correct: 0
+            },
+            {
+                question: "在一次社會活動中，你看到一個女孩在玩具店挑選玩具，選擇了「男孩」區的玩具，而她的父母卻阻止她。你應該怎麼做？",
+                choices: [
+                    "告訴父母不要限制她的選擇，讓她選擇自己喜歡的玩具",
+                    "尊重父母的決定，這樣會讓孩子更容易融入社會",
+                    "偷偷幫助那女孩選擇玩具，並鼓勵她遵從自己的興趣"
+                ],
+                correct: 0
+            },
+            {
+                question: "你和同事一起開會，大家都在討論某個政策提案，卻總是無視其中一位女性同事的意見。你該怎麼辦？",
+                choices: [
+                    "向大家強調每個意見都應該被尊重，並呼籲大家聽聽她的想法",
+                    "默默忍受，避免引起不必要的爭論",
+                    "等會議結束後，私下和她溝通，了解她的想法"
+                ],
+                correct: 0
+            }
+        ];
+
+        // 顯示情境
+        function showScenario(index) {
+            const scenarioData = scenarios[index];
+            document.getElementById('score').innerText = `答對題數: ${score}`;
+            const scenarioElement = document.getElementById(`scenario-${index + 1}`);
+            scenarioElement.style.display = 'block';
+        }
+
+        // 檢查答案
+        function checkAnswer(selected, correct) {
+            if (selected === correct) {
+                score++;
+                document.getElementById('score').innerText = `答對題數: ${score}`;
+            }
+            nextScenario();
+        }
+
+        // 顯示下一情境
+        function nextScenario() {
+            currentScenario++;
+            if (currentScenario < scenarios.length) {
+                showScenario(currentScenario);
+            } else {
+                if (score >= 2) {  // 假設答對2題或以上算成功
+                    document.getElementById('next-level').style.display = 'block';
+                } else {
+                    document.getElementById('retry').style.display = 'block';
+                }
+            }
+        }
+
+        // 重新挑戰
+        function retryGame() {
+            location.reload();
+        }
+
+        // 開始遊戲
+        showScenario(currentScenario);
+    </script>
+</body>
+</html>
